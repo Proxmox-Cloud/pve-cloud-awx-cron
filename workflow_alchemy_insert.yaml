@@ -4,6 +4,9 @@
   ansible.builtin.include_role:
     name: pxc.cloud.acme_workflow
 
+- debug:
+    var: ret_acme_collect
+
 - name: Update certificate in postgres
   when: ret_acme_collect.changed
   pxc.cloud.alchemy_update:
